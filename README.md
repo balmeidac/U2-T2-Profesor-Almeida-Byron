@@ -5,8 +5,8 @@
   **Universidad Técnica Estatal de Quevedo (UTEQ)**
 
   ![Java](https://img.shields.io/badge/Java-21-orange)
-  ![Spring Boot](https://img.shields.io/badge/Spring%20Boot-3.2.3-green)
-  ![Maven](https://img.shields.io/badge/Maven-4.0.0-red)
+  ![Spring Boot](https://img.shields.io/badge/Spring%20Boot-4.1.3-green)
+  ![Maven](https://img.shields.io/badge/Maven-3.x-red)
   ![License](https://img.shields.io/badge/License-Educational-blue)
 
   **Bases de la Programación Web · Unidad 2 · Tarea 2**
@@ -19,7 +19,7 @@
 
 ## 📋 Descripción
 
-API REST desarrollada con **Spring Boot 3.2.3** y **Java 21** para la gestión de profesores. Implementa operaciones CRUD completas, validaciones de negocio, manejo de excepciones y base de datos H2 en memoria.
+API REST desarrollada con **Spring Boot 4.1.3** y **Java 21** para la gestión de profesores. Implementa operaciones CRUD completas, validaciones de negocio, manejo de excepciones y base de datos H2 en memoria.
 
 **Endpoint principal:** `/api/profesores`
 
@@ -49,16 +49,18 @@ API REST desarrollada con **Spring Boot 3.2.3** y **Java 21** para la gestión d
 
 ## 🏗️ Arquitectura del Proyecto
 
-```
-Cliente HTTP
-      ↓
-ProfesorController (Capa de Presentación)
-      ↓
-ProfesorService (Capa de Lógica de Negocio)
-      ↓
-ProfesorRepository (Capa de Acceso a Datos)
-      ↓
-Base de Datos H2 (En memoria)
+```mermaid
+graph TD
+    A[Cliente HTTP] --> B[ProfesorController<br/>Capa de Presentación]
+    B --> C[ProfesorService<br/>Capa de Lógica de Negocio]
+    C --> D[ProfesorRepository<br/>Capa de Acceso a Datos]
+    D --> E[Base de Datos H2<br/>En Memoria]
+
+    style A fill:#e1f5ff
+    style B fill:#fff4e1
+    style C fill:#e8f5e9
+    style D fill:#f3e5f5
+    style E fill:#ffebee
 ```
 
 ### Estructura de Paquetes
@@ -82,12 +84,12 @@ Base de Datos H2 (En memoria)
 | Tecnología | Versión | Uso |
 |------------|---------|-----|
 | Java | 21 | Lenguaje de programación |
-| Spring Boot | 3.2.3 | Framework principal |
+| Spring Boot | 4.1.3 | Framework principal |
 | Spring Web MVC | - | API REST |
 | Spring Data JPA | - | Persistencia de datos |
 | Spring Validation | - | Validación de beans |
 | H2 Database | - | Base de datos en memoria |
-| Maven | 4.0.0 | Gestión de dependencias |
+| Maven | 3.x | Gestión de dependencias |
 | Lombok | - | Reducción de código boilerplate |
 
 ## 📦 Requisitos Previos
@@ -203,6 +205,51 @@ SELECT * FROM PROFESORES;
 - **400 Bad Request** - Error de validación
 - **404 Not Found** - Recurso no encontrado
 - **409 Conflict** - Violación de unicidad (cédula duplicada)
+
+### Diagrama de Flujo de Endpoints
+
+```mermaid
+graph LR
+    A[GET /api/profesores] --> A1[Listar todos]
+    B[GET /api/profesores/{id}] --> B1[Obener por ID]
+    C[POST /api/profesores] --> C1[Crear]
+    D[PUT /api/profesores/{id}] --> D1[Actualizar completo]
+    E[PATCH /api/profesores/{id}] --> E1[Actualizar parcial]
+    F[DELETE /api/profesores/{id}] --> F1[Eliminar]
+    G[GET /api/profesores/activos] --> G1[Filtrar activos]
+    H[GET /api/profesores/buscar] --> H1[Buscar por apellido]
+    I[GET /api/profesores/filtrar] --> I1[Filtrar por especialidad]
+
+    style A fill:#4CAF50,color:#fff
+    style B fill:#2196F3,color:#fff
+    style C fill:#FF9800,color:#fff
+    style D fill:#9C27B0,color:#fff
+    style E fill:#E91E63,color:#fff
+    style F fill:#F44336,color:#fff
+    style G fill:#00BCD4,color:#fff
+    style H fill:#3F51B5,color:#fff
+    style I fill:#607D8B,color:#fff
+```
+
+## 📸 Capturas de Pantalla
+
+### Consola H2
+
+![Consola H2](images/h2-console.png)
+
+> *Consola de H2 mostrando la tabla de profesores*
+
+### Postman - Colección de Pruebas
+
+![Postman Collection](images/postman-collection.png)
+
+> *Colección de Postman con todas las solicitudes de prueba*
+
+### Ejemplo de Respuesta API
+
+![API Response](images/api-response.png)
+
+> *Respuesta JSON del endpoint GET /api/profesores*
 
 ## 🧪 Pruebas con Postman
 
