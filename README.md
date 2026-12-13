@@ -1,89 +1,178 @@
-# UTEQ — API REST de gestión de profesores
+<div align="center">
 
-Bases de la Programación Web · Unidad 2 · Tarea 2 (individual).
-**Autor:** Almeida Coello Byron Omar · **Recurso asignado:** Profesor · **Endpoint principal:** `/api/profesores`
+  # 🎓 API REST de Gestión de Profesores
 
-API REST con Spring Boot 4.1.3, Java 21, Maven, Spring Web MVC, Spring Data JPA, Bean Validation y base de datos H2 en memoria.
+  **Universidad Técnica Estatal de Quevedo (UTEQ)**
 
-## Descripción del recurso
+  ![Java](https://img.shields.io/badge/Java-21-orange)
+  ![Spring Boot](https://img.shields.io/badge/Spring%20Boot-3.2.3-green)
+  ![Maven](https://img.shields.io/badge/Maven-4.0.0-red)
+  ![License](https://img.shields.io/badge/License-Educational-blue)
 
-| Atributo | Tipo | Restricción |
-|---|---|---|
-| id | Long | Autogenerado |
-| codigo | String | Generado (`PROF-0001`) a partir del id; no se guarda en la BD |
-| cedula | String | Obligatoria, única, 10 dígitos |
-| nombres, apellidos | String | Obligatorios |
-| correo | String | Obligatorio, formato de correo |
-| especialidad | String | Obligatoria |
-| horasSemanales | Integer | Obligatoria, de 1 a 40 |
-| fechaContratacion | LocalDate | Obligatoria, no puede ser futura |
-| estado | boolean | Activo (`true`) / inactivo (`false`) |
+  **Bases de la Programación Web · Unidad 2 · Tarea 2**
 
-### Reglas de negocio
+  [Autor](#-autor) · [Tecnologías](#-tecnologías) · [Instalación](#-instalación) · [Endpoints](#-endpoints) · [Pruebas](#-pruebas)
 
-1. La cédula es única: no se permiten dos profesores con la misma cédula (HTTP 409).
-2. Las horas semanales deben estar entre 1 y 40 y la fecha de contratación no puede ser futura (HTTP 400).
-3. Todo profesor nuevo se registra como activo y su código `PROF-xxxx` se genera automáticamente.
+</div>
 
-## Arquitectura
+---
 
-Cliente HTTP → `ProfesorController` → `ProfesorService` → `ProfesorRepository` → H2.
+## 📋 Descripción
 
-Paquetes: `model`, `repository`, `service`, `controller`, `component`, `dto`, `error`. La inyección de dependencias se hace por constructor.
+API REST desarrollada con **Spring Boot 3.2.3** y **Java 21** para la gestión de profesores. Implementa operaciones CRUD completas, validaciones de negocio, manejo de excepciones y base de datos H2 en memoria.
 
-## Requisitos
+**Endpoint principal:** `/api/profesores`
 
-- JDK 21
-- Conexión a Maven Central (primera ejecución)
-- Postman (para la colección de pruebas)
+## 📊 Modelo de Datos
 
-## Ejecución
+### Entidad: Profesor
 
-Windows:
+| Atributo | Tipo | Restricciones |
+|----------|------|--------------|
+| `id` | Long | Autogenerado por la base de datos |
+| `codigo` | String | Generado dinámicamente (`PROF-0001`) basado en el ID; no persiste en BD |
+| `cedula` | String | Obligatorio, único, exactamente 10 dígitos |
+| `nombres` | String | Obligatorio |
+| `apellidos` | String | Obligatorio |
+| `correo` | String | Obligatorio, debe cumplir formato de email válido |
+| `especialidad` | String | Obligatorio |
+| `horasSemanales` | Integer | Obligatorio, rango: 1-40 |
+| `fechaContratacion` | LocalDate | Obligatorio, no puede ser fecha futura |
+| `estado` | Boolean | `true` = Activo, `false` = Inactivo |
+
+### ⚙️ Reglas de Negocio
+
+- **Unicidad de cédula:** No permite duplicados (retorna HTTP 409 Conflict)
+- **Validación de rangos:** Horas semanales entre 1-40, fecha de contratación no futura (HTTP 400 Bad Request)
+- **Estado inicial:** Todo profesor nuevo se registra como activo (`true`)
+- **Generación de código:** El código `PROF-xxxx` se genera automáticamente al crear el registro
+
+## 🏗️ Arquitectura del Proyecto
+
+```
+Cliente HTTP
+      ↓
+ProfesorController (Capa de Presentación)
+      ↓
+ProfesorService (Capa de Lógica de Negocio)
+      ↓
+ProfesorRepository (Capa de Acceso a Datos)
+      ↓
+Base de Datos H2 (En memoria)
+```
+
+### Estructura de Paquetes
+
+- **`model`** - Entidades JPA
+- **`repository`** - Interfaces Spring Data JPA
+- **`service`** - Lógica de negocio
+- **`controller`** - Endpoints REST
+- **`component`** - Componentes de inicialización (CargadorDatos)
+- **`dto`** - Objetos de transferencia de datos
+- **`error`** - Manejo global de excepciones
+
+### Patrones de Diseño
+
+- **Inyección de dependencias** por constructor
+- **Separación de responsabilidades** por capas
+- **Manejo de excepciones** centralizado con `@ControllerAdvice`
+
+## 🛠️ Tecnologías Utilizadas
+
+| Tecnología | Versión | Uso |
+|------------|---------|-----|
+| Java | 21 | Lenguaje de programación |
+| Spring Boot | 3.2.3 | Framework principal |
+| Spring Web MVC | - | API REST |
+| Spring Data JPA | - | Persistencia de datos |
+| Spring Validation | - | Validación de beans |
+| H2 Database | - | Base de datos en memoria |
+| Maven | 4.0.0 | Gestión de dependencias |
+| Lombok | - | Reducción de código boilerplate |
+
+## 📦 Requisitos Previos
+
+- **JDK 21** instalado y configurado
+- **Maven** (incluido como wrapper en el proyecto)
+- **Postman** (opcional, para probar la colección)
+- Conexión a internet (primera ejecución para descargar dependencias)
+
+## 🚀 Instalación y Ejecución
+
+### Clonar el repositorio
+
+```bash
+git clone https://github.com/balmeidac/U2-T2-Profesor-Almeida-Byron.git
+cd U2-T2-Profesor-Almeida-Byron
+```
+
+### Compilar y ejecutar
+
+**Windows (PowerShell):**
 
 ```powershell
 .\mvnw.cmd clean verify
 .\mvnw.cmd spring-boot:run
 ```
 
-Linux/macOS:
+**Linux/macOS:**
 
 ```bash
 ./mvnw clean verify
 ./mvnw spring-boot:run
 ```
 
-La API queda disponible en `http://localhost:8080`. Al iniciar se cargan 10 profesores ficticios.
+### Acceso a la API
 
-## H2 Console
+La API estará disponible en: **http://localhost:8080**
 
-- URL: http://localhost:8080/h2-console
-- Driver: `org.h2.Driver`
-- JDBC URL: `jdbc:h2:mem:profesoresdb;DB_CLOSE_DELAY=-1`
-- Usuario: `sa` · Contraseña: vacía
+Al iniciar, se cargan automáticamente **10 profesores de prueba** en la base de datos.
+
+## 💾 Consola H2
+
+Para consultar directamente la base de datos en memoria:
+
+| Configuración | Valor |
+|---------------|-------|
+| **URL** | http://localhost:8080/h2-console |
+| **Driver Class** | `org.h2.Driver` |
+| **JDBC URL** | `jdbc:h2:mem:profesoresdb;DB_CLOSE_DELAY=-1` |
+| **User Name** | `sa` |
+| **Password** | *(dejar vacío)* |
+
+### Consulta SQL de ejemplo
 
 ```sql
 SELECT * FROM PROFESORES;
 ```
 
-Los datos se pierden al detener la aplicación. Solo para desarrollo.
+> ⚠️ **Nota:** Los datos se pierden al detener la aplicación. H2 es una base de datos en memoria diseñada solo para desarrollo y pruebas.
 
-## Endpoints
+## 🔌 Endpoints de la API
 
-| Método | Ruta | Descripción | Códigos |
-|---|---|---|---|
-| GET | `/api/profesores` | Listar registros | 200 |
-| GET | `/api/profesores/{id}` | Consultar por ID | 200 / 404 |
-| POST | `/api/profesores` | Crear | 201 / 400 / 409 |
-| PUT | `/api/profesores/{id}` | Actualización completa | 200 / 400 / 404 / 409 |
-| PATCH | `/api/profesores/{id}` | Actualización parcial | 200 / 400 / 404 / 409 |
-| DELETE | `/api/profesores/{id}` | Eliminar | 204 / 404 |
-| GET | `/api/profesores/activos` | Profesores activos | 200 |
-| GET | `/api/profesores/total` | Contar registros | 200 |
-| GET | `/api/profesores/buscar?valor=...` | Buscar por apellido (contiene) | 200 / 400 |
-| GET | `/api/profesores/filtrar?criterio=...` | Filtrar por especialidad | 200 / 400 |
+### Operaciones CRUD
 
-Ejemplo POST:
+| Método | Endpoint | Descripción | Códigos HTTP |
+|--------|----------|-------------|--------------|
+| `GET` | `/api/profesores` | Listar todos los profesores | 200 |
+| `GET` | `/api/profesores/{id}` | Obtener profesor por ID | 200, 404 |
+| `POST` | `/api/profesores` | Crear nuevo profesor | 201, 400, 409 |
+| `PUT` | `/api/profesores/{id}` | Actualización completa | 200, 400, 404, 409 |
+| `PATCH` | `/api/profesores/{id}` | Actualización parcial | 200, 400, 404, 409 |
+| `DELETE` | `/api/profesores/{id}` | Eliminar profesor | 204, 404 |
+
+### Consultas Especializadas
+
+| Método | Endpoint | Descripción | Parámetro |
+|--------|----------|-------------|-----------|
+| `GET` | `/api/profesores/activos` | Listar solo profesores activos | - |
+| `GET` | `/api/profesores/total` | Contar total de registros | - |
+| `GET` | `/api/profesores/buscar` | Buscar por apellido | `?valor=...` |
+| `GET` | `/api/profesores/filtrar` | Filtrar por especialidad | `?criterio=...` |
+
+### Ejemplos de Uso
+
+#### Crear profesor (POST)
 
 ```json
 {
@@ -97,16 +186,70 @@ Ejemplo POST:
 }
 ```
 
-Ejemplo PATCH (solo cambia lo enviado):
+#### Actualización parcial (PATCH)
 
 ```json
-{ "horasSemanales": 15, "estado": false }
+{
+  "horasSemanales": 15,
+  "estado": false
+}
 ```
 
-## Pruebas con Postman
+### Códigos de Estado HTTP
 
-Importar `postman/GestionProfesores.postman_collection.json`, iniciar la aplicación y ejecutar la colección en orden con Collection Runner (21 solicitudes: casos exitosos y errores 200, 201, 204, 400, 404 y 409). Reiniciar la aplicación antes de repetirla.
+- **200 OK** - Solicitud exitosa
+- **201 Created** - Recurso creado exitosamente
+- **204 No Content** - Recurso eliminado exitosamente
+- **400 Bad Request** - Error de validación
+- **404 Not Found** - Recurso no encontrado
+- **409 Conflict** - Violación de unicidad (cédula duplicada)
 
-## Alcance
+## 🧪 Pruebas con Postman
 
-Práctica con datos ficticios, sin frontend ni relaciones entre entidades.
+El proyecto incluye una colección de Postman completa para probar todos los endpoints.
+
+### Pasos para ejecutar:
+
+1. Iniciar la aplicación Spring Boot
+2. Abrir Postman e importar: `postman/GestionProfesores.postman_collection.json`
+3. Ejecutar la colección con **Collection Runner** en orden secuencial
+4. La colección contiene **21 solicitudes** que cubren:
+   - Casos exitosos (200, 201, 204)
+   - Errores de validación (400)
+   - Recursos no encontrados (404)
+   - Conflictos de unicidad (409)
+
+> 💡 **Tip:** Reinicia la aplicación antes de volver a ejecutar la colección para restaurar los datos iniciales.
+
+## 📝 Alcance del Proyecto
+
+Este proyecto es una práctica educativa que incluye:
+
+- ✅ Datos ficticios para pruebas
+- ✅ API REST completa sin frontend
+- ✅ Base de datos en memoria (H2)
+- ✅ Sin relaciones entre entidades
+- ✅ Enfoque en backend y validaciones
+
+---
+
+## 👤 Autor
+
+<div align="center">
+
+**Byron Omar Almeida Coello**
+
+Estudiante de Sistemas de Información
+Universidad Técnica Estatal de Quevedo (UTEQ)
+
+*Bases de la Programación Web · Semestre IV*
+
+</div>
+
+---
+
+<div align="center">
+
+  **[⬆ Volver al inicio](#-api-rest-de-gestión-de-profesores)**
+
+</div>
