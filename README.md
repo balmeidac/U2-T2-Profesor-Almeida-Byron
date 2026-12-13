@@ -49,19 +49,7 @@ API REST desarrollada con **Spring Boot 4.1.3** y **Java 21** para la gestión d
 
 ## 🏗️ Arquitectura del Proyecto
 
-```mermaid
-graph TD
-    A[Cliente HTTP] --> B[ProfesorController<br/>Capa de Presentación]
-    B --> C[ProfesorService<br/>Capa de Lógica de Negocio]
-    C --> D[ProfesorRepository<br/>Capa de Acceso a Datos]
-    D --> E[Base de Datos H2<br/>En Memoria]
-
-    style A fill:#e1f5ff
-    style B fill:#fff4e1
-    style C fill:#e8f5e9
-    style D fill:#f3e5f5
-    style E fill:#ffebee
-```
+![Diagrama de Arquitectura](images/diagrama-arquitectura.png)
 
 ### Estructura de Paquetes
 
@@ -233,17 +221,17 @@ graph LR
 
 ## 📸 Capturas de Pantalla
 
+### Diagrama de Arquitectura
+
+![Diagrama de Arquitectura](images/diagrama-arquitectura.png)
+
+> *Diagrama que muestra el flujo de datos entre las capas de la aplicación*
+
 ### Consola H2
 
 ![Consola H2](images/h2-console.png)
 
 > *Consola de H2 mostrando la tabla de profesores*
-
-### Postman - Colección de Pruebas
-
-![Postman Collection](images/postman-collection.png)
-
-> *Colección de Postman con todas las solicitudes de prueba*
 
 ### Ejemplo de Respuesta API
 
