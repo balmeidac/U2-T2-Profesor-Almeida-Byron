@@ -194,38 +194,13 @@ SELECT * FROM PROFESORES;
 - **404 Not Found** - Recurso no encontrado
 - **409 Conflict** - Violación de unicidad (cédula duplicada)
 
-### Diagrama de Flujo de Endpoints
+### Diagrama de Endpoints
 
-```mermaid
-graph LR
-    A[GET /api/profesores] --> A1[Listar todos]
-    B[GET /api/profesores/{id}] --> B1[Obener por ID]
-    C[POST /api/profesores] --> C1[Crear]
-    D[PUT /api/profesores/{id}] --> D1[Actualizar completo]
-    E[PATCH /api/profesores/{id}] --> E1[Actualizar parcial]
-    F[DELETE /api/profesores/{id}] --> F1[Eliminar]
-    G[GET /api/profesores/activos] --> G1[Filtrar activos]
-    H[GET /api/profesores/buscar] --> H1[Buscar por apellido]
-    I[GET /api/profesores/filtrar] --> I1[Filtrar por especialidad]
+![Diagrama de Endpoints](images/diagrama-endpoints.png)
 
-    style A fill:#4CAF50,color:#fff
-    style B fill:#2196F3,color:#fff
-    style C fill:#FF9800,color:#fff
-    style D fill:#9C27B0,color:#fff
-    style E fill:#E91E63,color:#fff
-    style F fill:#F44336,color:#fff
-    style G fill:#00BCD4,color:#fff
-    style H fill:#3F51B5,color:#fff
-    style I fill:#607D8B,color:#fff
-```
+> *Diagrama visual de todos los endpoints de la API organizados por método HTTP*
 
 ## 📸 Capturas de Pantalla
-
-### Diagrama de Arquitectura
-
-![Diagrama de Arquitectura](images/diagrama-arquitectura.png)
-
-> *Diagrama que muestra el flujo de datos entre las capas de la aplicación*
 
 ### Consola H2
 
